@@ -3,6 +3,7 @@ package com.samehgoba.hakawy;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import android.widget.TextView;
 
@@ -97,6 +98,49 @@ public class ShellTest {
         assertNotNull(v.findViewById(R.id.dl_folder));
         assertNotNull(v.findViewById(R.id.dl_pick));
         assertNotNull(v.findViewById(R.id.dl_wifi));
+    }
+
+    @Test
+    public void updaterReadsTheReleaseBodyItIsGiven() {
+        String body = "versionCode: 10007\nSHA-256: "
+                + "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+                + "\n\nإصلاحات صغيرة.";
+        assertEquals(10007, com.samehgoba.hakawy.update.Updater.readVersionCode(body));
+        assertEquals("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                com.samehgoba.hakawy.update.Updater.readSha256(body));
+        // Uppercase hex is accepted; the parsed value is normalised to lowercase.
+        assertEquals("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                com.samehgoba.hakawy.update.Updater.readSha256(
+                        "SHA-256: 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF"));
+        // A body with no hash line must read as null so the updater refuses.
+        assertEquals(null, com.samehgoba.hakawy.update.Updater.readSha256("versionCode: 3"));
+    }
+
+    @Test
+    public void importRefusesWhatItCannotUnderstandAndChangesNothing() {
+        com.samehgoba.hakawy.util.Prefs.setTheme(com.samehgoba.hakawy.util.Prefs.THEME_DARK);
+        try {
+            com.samehgoba.hakawy.data.Backup.apply("{ not json");
+            fail("truncated file must be refused");
+        } catch (com.samehgoba.hakawy.data.Backup.ImportError expected) {
+        }
+        try {
+            com.samehgoba.hakawy.data.Backup.apply("{\"settings\":{\"something_else\":1}}");
+            fail("a file with no allow-listed key must be refused");
+        } catch (com.samehgoba.hakawy.data.Backup.ImportError expected) {
+        }
+        assertEquals(com.samehgoba.hakawy.util.Prefs.THEME_DARK, com.samehgoba.hakawy.util.Prefs.theme());
+    }
+
+    @Test
+    public void importAppliesAllowListedKeysAndCountsTheRest() throws Exception {
+        com.samehgoba.hakawy.util.Prefs.setTheme(com.samehgoba.hakawy.util.Prefs.THEME_DARK);
+        String json = "{\"app\":\"hakawy\",\"settings\":{\"theme\":2,\"wifi_only\":false,\"unknown_key\":7}}";
+        com.samehgoba.hakawy.data.Backup.ImportResult r = com.samehgoba.hakawy.data.Backup.apply(json);
+        assertEquals(2, r.applied);
+        assertEquals(1, r.unknown);
+        assertEquals(com.samehgoba.hakawy.util.Prefs.THEME_LIGHT, com.samehgoba.hakawy.util.Prefs.theme());
+        assertEquals(false, com.samehgoba.hakawy.util.Prefs.wifiOnly());
     }
 
     @Test

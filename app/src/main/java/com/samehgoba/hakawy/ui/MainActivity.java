@@ -23,6 +23,15 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.samehgoba.hakawy.playback.PlayerCtl;
 import com.samehgoba.hakawy.util.Img;
+import com.samehgoba.hakawy.util.Prefs;
+import com.samehgoba.hakawy.update.Updater;
+import com.samehgoba.hakawy.update.UpdateCheck;
+
+import android.app.AlertDialog;
+import android.view.LayoutInflater;
+import android.widget.TextView;
+
+import java.io.File;
 import com.google.android.material.navigation.NavigationBarView;
 import com.samehgoba.hakawy.R;
 
@@ -61,10 +70,94 @@ public class MainActivity extends AppCompatActivity implements PlayerCtl.Listene
             showTab(R.id.tab_library);
         }
 
+        checkForUpdates();
+
         PlayerCtl.get().connect(this);
         PlayerCtl.get().addListener(this);
         setupMiniPlayer();
         askForNotifications();
+    }
+
+    private void checkForUpdates() {
+        UpdateCheck.run(this, new UpdateCheck.Cb() {
+            @Override
+            public void onResult(Updater.Release release) {
+                if (release == null || isFinishing()) {
+                    return;
+                }
+                if (release.versionName != null && release.versionName.equals(Prefs.dismissedUpdate())) {
+                    return;
+                }
+                showUpdateCard(release);
+            }
+        });
+    }
+
+    public void showUpdateFromSettings(Updater.Release release) {
+        showUpdateCard(release);
+    }
+
+    private void showUpdateCard(final Updater.Release release) {
+        View card = findViewById(R.id.update_card);
+        if (card == null) {
+            return;
+        }
+        card.setVisibility(View.VISIBLE);
+        ((TextView) findViewById(R.id.update_title))
+                .setText(getString(R.string.update_available, release.versionName));
+        String body = release.body == null ? "" : release.body.trim();
+        // The body's first lines are the versionCode and hash lines; show what changed, not those.
+        StringBuilder shown = new StringBuilder();
+        for (String line : body.split("\n")) {
+            String t = line.trim();
+            if (t.isEmpty() || Updater.VERSION_CODE.matcher(t).find() || Updater.SHA256.matcher(t).find()) {
+                continue;
+            }
+            if (shown.length() > 0) {
+                shown.append('\n');
+            }
+            shown.append(t);
+            if (shown.length() > 400) {
+                break;
+            }
+        }
+        ((TextView) findViewById(R.id.update_body)).setText(shown.toString());
+        findViewById(R.id.update_later).setOnClickListener(v -> {
+            Prefs.setDismissedUpdate(release.versionName == null ? "" : release.versionName);
+            card.setVisibility(View.GONE);
+        });
+        findViewById(R.id.update_download).setOnClickListener(v -> downloadUpdate(release));
+    }
+
+    private void downloadUpdate(final Updater.Release release) {
+        View content = LayoutInflater.from(this).inflate(R.layout.dialog_progress, null);
+        ((TextView) content.findViewById(R.id.progress_text)).setText(R.string.update_verifying);
+        final AlertDialog dlg = new AlertDialog.Builder(this).setView(content).setCancelable(false).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final Updater.DownloadResult r = Updater.download(MainActivity.this, release);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        dlg.dismiss();
+                        if (r.failure == Updater.Failure.NO_HASH) {
+                            Ui.toast(MainActivity.this, getString(R.string.update_no_hash));
+                        } else if (r.failure == Updater.Failure.MISMATCH) {
+                            Ui.toast(MainActivity.this, getString(R.string.update_hash_mismatch));
+                        } else if (r.failure == Updater.Failure.DOWNLOAD) {
+                            Ui.toast(MainActivity.this, getString(R.string.update_download_failed));
+                        } else if (r.file != null) {
+                            try {
+                                Updater.install(MainActivity.this, r.file);
+                            } catch (Exception e) {
+                                Ui.toast(MainActivity.this, getString(R.string.update_install_failed));
+                            }
+                        }
+                    }
+                });
+            }
+        }).start();
     }
 
     private void askForNotifications() {

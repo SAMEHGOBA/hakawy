@@ -86,12 +86,28 @@ public final class Prefs {
         return p().getInt("skip_back", 15);
     }
 
+    public static void setSkipForward(int v) {
+        p().edit().putInt("skip_fwd", v).apply();
+    }
+
+    public static void setSkipBack(int v) {
+        p().edit().putInt("skip_back", v).apply();
+    }
+
     public static long lastUpdateCheck() {
         return p().getLong("last_update_check", 0L);
     }
 
     public static void setLastUpdateCheck(long v) {
         p().edit().putLong("last_update_check", v).apply();
+    }
+
+    public static String lastUpdateResult() {
+        return p().getString("last_update_result", null);
+    }
+
+    public static void setLastUpdateResult(String v) {
+        p().edit().putString("last_update_result", v).apply();
     }
 
     public static String dismissedUpdate() {

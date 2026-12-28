@@ -123,6 +123,15 @@
     <string name="open_drive">افتح Google Drive</string>
     <string name="drive_not_installed">Google Drive مش متسطّب على الجهاز</string>
     <string name="settings_update">التحديثات</string>
+    <string name="last_check_never">لسه مفيش فحص للتحديث</string>
+    <string name="last_check_line">آخر فحص: %1$s · %2$s</string>
+    <string name="last_check_none">مفيش جديد</string>
+    <string name="export_title">تصدير كامل</string>
+    <string name="export_desc">ملف ZIP فيه نسخة التطبيق وإعداداتك واشتراكاتك والطابور وأماكن التوقف.</string>
+    <string name="export_now">اعمل ZIP</string>
+    <string name="export_done">ملف التصدير اتحفظ</string>
+    <string name="export_failed">مش قادر أعمل ملف التصدير. جرّب تاني.</string>
+    <string name="restore_report">اتطبّق %1$d إعداد، و%2$d مفتاح مش معروف اتساب زي ما هو</string>
     <string name="check_update">دوّر على تحديث</string>
     <string name="up_to_date">إنت على آخر إصدار</string>
     <string name="update_available">فيه إصدار جديد %1$s</string>

@@ -13,7 +13,8 @@ android {
         applicationId "com.samehgoba.hakawy"
         minSdk 24
         targetSdk 34
-        versionCode 1
+        // versionCode follows the tag: v1.2.3 -> 10203
+        versionCode 10000
         versionName "1.0.0"
         resourceConfigurations += ["ar", "en"]
     }
