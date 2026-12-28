@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">حكاوي</string>
+
+    <!-- navigation -->
+    <string name="nav_library">مكتبتي</string>
+    <string name="nav_search">اكتشف</string>
+    <string name="nav_queue">الطابور</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- library -->
+    <string name="library_title">مكتبتي</string>
+    <string name="library_empty_title">لسه مفيش حاجة هنا</string>
+    <string name="library_empty_body">دوّر على بودكاست واشترك فيه، أو الصق لينك الـRSS بتاعه.</string>
+    <string name="library_empty_search">دوّر على بودكاست</string>
+    <string name="library_empty_paste">الصق لينك</string>
+    <string name="continue_listening">كمّل اللي كنت بتسمعه</string>
+    <string name="new_episodes">%1$d حلقة جديدة</string>
+    <string name="no_new_episodes">مفيش حلقات جديدة</string>
+    <string name="refreshing">بيحدّث المكتبة…</string>
+    <string name="refreshed">المكتبة اتحدّثت</string>
+    <string name="refresh_failed">مش قادر أحدّث دلوقتي. اتأكد من النت وجرّب تاني.</string>
+    <string name="menu_refresh">حدّث المكتبة</string>
+    <string name="menu_unsubscribe">شيل الاشتراك</string>
+    <string name="unsubscribed">شيلنا الاشتراك من %1$s</string>
+    <string name="unsubscribe_confirm">تشيل اشتراك «%1$s»؟ الحلقات اللي نزلتها هتفضل على الجهاز.</string>
+
+    <!-- search -->
+    <string name="search_title">اكتشف</string>
+    <string name="search_hint">اسم البودكاست أو صاحبه</string>
+    <string name="search_empty_title">دوّر على أي بودكاست</string>
+    <string name="search_empty_body">البحث بيغطي كتالوج Apple Podcasts العام، واللي هو في الأساس RSS مفتوح.</string>
+    <string name="search_no_results">مفيش نتايج لـ«%1$s». جرّب كلمة تانية.</string>
+    <string name="search_failed">البحث مش شغال دلوقتي. اتأكد من النت وجرّب تاني.</string>
+    <string name="searching">بيدوّر…</string>
+    <string name="subscribe">اشترك</string>
+    <string name="subscribed">مشترك</string>
+    <string name="subscribing">بيضيف…</string>
+    <string name="subscribed_toast">ضفنا «%1$s» لمكتبتك</string>
+    <string name="already_subscribed">«%1$s» موجود في مكتبتك خلاص</string>
+
+    <!-- paste link -->
+    <string name="paste_title">ضيف لينك</string>
+    <string name="paste_hint">لينك RSS أو لينك بودكاست من Apple Podcasts</string>
+    <string name="paste_help">اللينك ممكن يكون feed بتاع البودكاست، أو صفحة بودكاست على Apple Podcasts، أو أي موقع عليه RSS.</string>
+    <string name="add">ضيف</string>
+    <string name="cancel">إلغاء</string>
+    <string name="resolving">بدوّر على الـfeed…</string>
+    <string name="resolve_no_feed">مش لاقي feed في اللينك ده. جرّب تلصق لينك الـRSS نفسه.</string>
+    <string name="resolve_bad_link">اللينك مش مفهوم. جرّب تلصق اللينك كامل.</string>
+    <string name="resolve_network">مش قادر أوصل للينك. اتأكد من النت وجرّب تاني.</string>
+
+    <!-- show -->
+    <string name="episodes">الحلقات</string>
+    <string name="episodes_count">%1$d حلقة</string>
+    <string name="search_in_show">دوّر جوه البودكاست</string>
+    <string name="show_empty">البودكاست ده مفيهوش حلقات لحد دلوقتي.</string>
+    <string name="show_loading">بنجيب الحلقات…</string>
+    <string name="show_failed">مش قادر أجيب حلقات البودكاست. اتأكد من النت وجرّب تاني.</string>
+    <string name="played">متسمّعة</string>
+    <string name="unplayed">جديدة</string>
+    <string name="mark_played">علّمها متسمّعة</string>
+    <string name="mark_unplayed">علّمها جديدة</string>
+    <string name="open_feed">افتح لينك الـRSS</string>
+    <string name="no_audio">الحلقة دي مفيهاش ملف صوت</string>
+
+    <!-- playback -->
+    <string name="play">شغّل</string>
+    <string name="pause">وقف</string>
+    <string name="playback_soon">التشغيل جاي في الخطوة اللي بعدها</string>
+    <string name="now_playing">بيتسمّع دلوقتي</string>
+    <string name="speed">السرعة</string>
+    <string name="playback_failed">مش قادر أشغّل الحلقة دي. اتأكد من النت وجرّب تاني.</string>
+    <string name="sleep_timer">مؤقت النوم</string>
+    <string name="sleep_off">مقفول</string>
+    <string name="skip_back">رجّع 15 ثانية</string>
+    <string name="skip_forward">قدّم 30 ثانية</string>
+
+    <!-- queue -->
+    <string name="queue_title">الطابور</string>
+    <string name="queue_empty">الطابور فاضي. ضيف حلقات من أي بودكاست.</string>
+    <string name="add_to_queue">ضيف للطابور</string>
+    <string name="added_to_queue">ضفناها للطابور</string>
+    <string name="remove_from_queue">شيلها من الطابور</string>
+
+    <!-- downloads -->
+    <string name="download">نزّل</string>
+    <string name="downloading">بينزّل… %1$d%%</string>
+    <string name="downloaded">متزلّعة</string>
+    <string name="download_failed">التنزيل فشل</string>
+    <string name="delete_download">امسح التنزيل</string>
+    <string name="downloads_title">التنزيلات</string>
+    <string name="download_location">مكان التنزيل</string>
+    <string name="download_location_app">جوه التطبيق</string>
+    <string name="download_location_folder">فولدر أختاره أنا</string>
+    <string name="download_location_app_hint">الحلقات بتتخزن في مساحة التطبيق، وبتتشال لما تمسح التطبيق.</string>
+    <string name="download_location_folder_hint">الحلقات بتتخزن في فولدر على الموبايل، وتقدر توصله من أي تطبيق ملفات.</string>
+    <string name="pick_folder">اختار فولدر</string>
+    <string name="picked_folder">الفولدر: %1$s</string>
+    <string name="no_folder_picked">لسه مختارش فولدر</string>
+    <string name="folder_grant_lost">الفولدر اللي اخترته مش متاح دلوقتي. اختاره تاني من «اختار فولدر».</string>
+    <string name="open_folder">افتح الفولدر</string>
+    <string name="downloads_only_wifi">نزّل على الواي فاي بس</string>
+
+    <!-- settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">الشكل</string>
+    <string name="settings_theme">الوضع</string>
+    <string name="theme_system">زي النظام</string>
+    <string name="theme_dark">غامق</string>
+    <string name="theme_light">فاتح</string>
+    <string name="settings_playback">التشغيل</string>
+    <string name="settings_data">النسخ والتحديث</string>
+    <string name="settings_backup">نسخة احتياطية للإعدادات</string>
+    <string name="settings_backup_desc">نحفظ إعداداتك واشتراكاتك في ملف على Google Drive.</string>
+    <string name="backup_now">اعمل نسخة</string>
+    <string name="restore_now">رجّع من نسخة</string>
+    <string name="backup_done">النسخة اتحفظت</string>
+    <string name="backup_failed">مش قادر أحفظ النسخة. جرّب تاني.</string>
+    <string name="restore_done">الإعدادات رجعت</string>
+    <string name="restore_failed">الملف مش سليم أو مش من التطبيق ده، فمش هغيّر حاجة.</string>
+    <string name="restore_confirm">هيتم استبدال إعداداتك الحالية باللي في الملف. نكمل؟</string>
+    <string name="open_drive">افتح Google Drive</string>
+    <string name="drive_not_installed">Google Drive مش متسطّب على الجهاز</string>
+    <string name="settings_update">التحديثات</string>
+    <string name="check_update">دوّر على تحديث</string>
+    <string name="up_to_date">إنت على آخر إصدار</string>
+    <string name="update_available">فيه إصدار جديد %1$s</string>
+    <string name="update_download">نزّل التحديث</string>
+    <string name="update_later">بعدين</string>
+    <string name="update_checking">بيدوّر على تحديث…</string>
+    <string name="update_check_failed">مش قادر أتحقق من التحديث دلوقتي.</string>
+    <string name="update_verifying">بنفحص الملف…</string>
+    <string name="update_hash_mismatch">الملف اللي نزل مش مطابق للبصمة المنشورة، فمش هتثبت. جرّب تاني.</string>
+    <string name="update_no_hash">الإصدار ده مش منشور معاه بصمة SHA-256، ومش هنثبت ملف من غير بصمة.</string>
+    <string name="update_install_failed">مش قادر أفتح مثبّت النظام.</string>
+    <string name="update_download_failed">التنزيل فشل. جرّب تاني.</string>
+    <string name="open_release_page">افتح صفحة الإصدار</string>
+    <string name="settings_about">عن التطبيق</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_developer">تطوير Sameh Goba</string>
+    <string name="settings_limits">حدود معروفة</string>
+
+    <!-- limits, shown where he hits them -->
+    <string name="limit_spotify">سبوتيفاي مش بيسمح لأي تطبيق تاني يشغّل مكتبته، فمش هينفع يتشغّل هنا.</string>
+    <string name="limit_youtube">يوتيوب مش بيسمح بالتنزيل ولا بالتشغيل في الخلفية بره تطبيقه.</string>
+    <string name="spotify_shared">اللينك ده من سبوتيفاي. سبوتيفاي مش بيسمح لأي تطبيق تاني يشغّل مكتبته، فمش هينفع يتشغّل هنا.</string>
+    <string name="youtube_shared">اللينك ده من يوتيوب، فتحناه في تطبيق يوتيوب.</string>
+    <string name="youtube_no_app">مفيش تطبيق يوتيوب على الجهاز، فتحنا اللينك في المتصفح.</string>
+    <string name="share_nothing">مفيش لينك في اللي اتبعت.</string>
+    <string name="share_title">ضيف من اللينك</string>
+
+    <string name="youtube_row_sub">يوتيوب · هيتفتح في تطبيق يوتيوب</string>
+    <string name="remove_link_confirm">تشيل اللينك ده من المكتبة؟</string>
+    <string name="saved_to_library">اتحفظ في مكتبتك</string>
+    <string name="add_this_link">ضيف اللينك ده</string>
+    <string name="add_this_link_sub">هيتحفظ في مكتبتك كصف</string>
+    <string name="youtube_saved">اللينك اتحفظ في المكتبة، وبيفتح في يوتيوب</string>
+
+    <!-- common -->
+    <string name="retry">جرّب تاني</string>
+    <string name="close">قفل</string>
+    <string name="delete">امسح</string>
+    <string name="error_generic">حصلت مشكلة. جرّب تاني.</string>
+    <string name="cd_artwork">غلاف البودكاست</string>
+    <string name="cd_more">خيارات أكتر</string>
+</resources>
